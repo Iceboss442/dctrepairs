@@ -4,6 +4,9 @@
     "api/index.php": { "runtime": "vercel-php@0.9.0", "maxDuration": 15 }
   },
   "routes": [
+    { "src": "/", "dest": "/api/index.php" },
+    { "src": "/(index|repairs|booking|request-repair|repair-tracking|contact-us|terms|admin-repair)\\.php", "dest": "/api/index.php" },
+    { "src": "/(repairs|booking|request-repair|repair-tracking|contact-us|terms|admin-repair)", "dest": "/api/index.php" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ],
