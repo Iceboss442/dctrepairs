@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS repairs (
+  id BIGSERIAL PRIMARY KEY,
+  repair_number VARCHAR(32) UNIQUE NOT NULL,
+  customer_name VARCHAR(120) NOT NULL,
+  email VARCHAR(254) NOT NULL,
+  phone VARCHAR(40) NOT NULL,
+  device VARCHAR(180) NOT NULL,
+  repair_type VARCHAR(180),
+  repair_method VARCHAR(80) NOT NULL,
+  problem TEXT NOT NULL,
+  status VARCHAR(80) NOT NULL DEFAULT 'Request received',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
