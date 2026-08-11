@@ -1,0 +1,6 @@
+@media (max-width:899px){
+  body.menu-open{overflow:hidden}
+  .menu-scrim{display:none;position:fixed;z-index:9;inset:69px 0 0;border:0;background:rgba(9,14,27,.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);cursor:pointer}
+  .menu-scrim.active{display:block}
+  .header nav.open{z-index:11}
+}
