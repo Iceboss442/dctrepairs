@@ -16,7 +16,7 @@ if($allowed){
     }
     if($repairNumber){$query=$db->prepare('SELECT * FROM repairs WHERE repair_number=:repair LIMIT 1');$query->execute(['repair'=>$repairNumber]);$repair=$query->fetch();}
     else {$repairs=$db->query('SELECT repair_number,customer_name,device,status,created_at FROM repairs ORDER BY created_at DESC LIMIT 50')->fetchAll();}
-  } catch(Throwable $exception) {$message='The repair database could not be loaded.';}
+  } catch(Throwable $exception) {error_log('Repair dashboard failed: '.$exception->getMessage());$message='The repair database could not be loaded.';}
 }
 header_site();
 ?>
